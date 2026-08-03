@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Lose-A-Goosey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+/* ========================================
+   LOSE-A-GOOSEY — Soft & Cute Mobile App
+   ======================================== */
+
+:root {
+  --sage: #8aab9b;
+  --sage-light: #b5cfc4;
+  --sage-bg: #d4e5dd;
+  --cream: #faf6f0;
+  --warm-white: #fff9f2;
+  --blush: #f4c5c5;
+  --blush-light: #fde8e8;
+  --butter: #f9e4a0;
+  --butter-light: #fff8dc;
+  --lavender: #d4c8e8;
+  --mint: #c8e8d4;
+  --mint-dark: #6db89a;
+  --peach: #f9d4b4;
+  --brown-soft: #c4a882;
+  --text-dark: #4a4035;
+  --text-mid: #7a6e65;
+  --text-light: #a09890;
+  --shadow-soft: 0 4px 20px rgba(100,130,110,0.15);
+  --shadow-card: 0 2px 12px rgba(100,130,110,0.12);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:'Nunito',sans-serif;background:var(--sage-bg);color:var(--text-dark);overflow:hidden}
+#app{width:100%;height:100%;max-width:480px;margin:0 auto;position:relative;overflow:hidden}
+
+.screen{position:absolute;inset:0;background:var(--cream);overflow-y:auto;overflow-x:hidden;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column}
+.screen.active{transform:translateX(0)}
+.screen::-webkit-scrollbar{width:4px}
+.screen::-webkit-scrollbar-track{background:transparent}
+.screen::-webkit-scrollbar-thumb{background:var(--sage-light);border-radius:4px}
+
+/* HOME */
+#screen-home{background:linear-gradient(160deg,#c8ddd5 0%,#dce9e2 40%,#e8f0eb 100%)}
+.home-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,0.35) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(255,255,255,0.2) 0%,transparent 50%);pointer-events:none}
+.home-header{padding:52px 28px 20px;text-align:center;position:relative}
+.logo-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+.logo-goose{font-size:2.2rem;animation:goose-bob 2s ease-in-out infinite}
+@keyframes goose-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.logo-text{font-family:'Pacifico',cursive;font-size:2rem;color:white;text-shadow:0 2px 12px rgba(100,140,115,0.4);letter-spacing:0.5px}
+.tagline{color:rgba(255,255,255,0.85);font-size:0.9rem;font-weight:600;letter-spacing:0.3px}
+
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 24px 16px;position:relative}
+.home-card{background:white;border:none;border-radius:var(--radius-xl);padding:22px 16px 18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--shadow-card),0 1px 0 rgba(255,255,255,0.8) inset;transition:transform 0.2s ease,box-shadow 0.2s ease;position:relative;overflow:hidden}
+.home-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius-xl) var(--radius-xl) 0 0}
+.home-card:active{transform:scale(0.96);box-shadow:0 1px 6px rgba(100,130,110,0.15)}
+.card-report::before{background:var(--blush)}
+.card-deter::before{background:var(--sage)}
+.card-learn::before{background:var(--mint)}
+.card-map::before{background:var(--butter)}
+.card-feedback::before{background:var(--lavender)}
+.card-bug::before{background:var(--peach)}
+.card-icon{font-size:2.2rem;line-height:1}
+.card-label{font-size:0.82rem;font-weight:800;color:var(--text-dark);text-align:center;line-height:1.3}
+
+.geese-parade{display:flex;justify-content:center;gap:8px;padding:8px 0 4px}
+.parade-goose{font-size:1.8rem;animation:parade-walk 1.5s ease-in-out infinite}
+.g1{animation-delay:0s}.g2{animation-delay:0.2s}.g3{animation-delay:0.4s}
+@keyframes parade-walk{0%,100%{transform:translateY(0)}25%{transform:translateY(-4px)}75%{transform:translateY(-2px)}}
+.home-footer{text-align:center;padding:12px;color:rgba(255,255,255,0.7);font-size:0.78rem;font-weight:700}
+
+/* SCREEN HEADER */
+.screen-header{display:flex;align-items:center;padding:52px 20px 16px;background:white;border-bottom:2px solid var(--sage-bg);position:sticky;top:0;z-index:10;gap:12px;flex-shrink:0}
+.back-btn{background:var(--sage-bg);border:none;width:38px;height:38px;border-radius:50%;font-size:1.5rem;cursor:pointer;color:var(--sage);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.2s;line-height:1;padding-bottom:2px}
+.back-btn:hover{background:var(--mint)}
+.screen-header h2{font-size:1.15rem;font-weight:900;color:var(--text-dark);flex:1}
+.header-goose{font-size:1.4rem;animation:goose-bob 2s ease-in-out infinite}
+
+/* FORMS */
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-weight:800;font-size:0.88rem;color:var(--text-mid);margin-bottom:8px}
+input[type="text"],input[type="email"],textarea,select{width:100%;padding:12px 14px;border:2px solid var(--sage-bg);border-radius:var(--radius-md);font-family:'Nunito',sans-serif;font-size:0.9rem;color:var(--text-dark);background:var(--warm-white);transition:border-color 0.2s,box-shadow 0.2s;outline:none;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(138,171,155,0.15)}
+textarea{min-height:90px}
+.submit-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--sage) 0%,var(--mint-dark) 100%);color:white;border:none;border-radius:var(--radius-lg);font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(109,184,154,0.4);transition:transform 0.2s,box-shadow 0.2s;margin-top:8px}
+.submit-btn:active{transform:scale(0.98)}
+
+/* DETER */
+.deter-content{padding:20px 20px 32px;flex:1}
+.deter-intro{color:var(--text-mid);font-weight:700;text-align:center;margin-bottom:20px;font-size:0.9rem}
+.alarm-cards{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.alarm-card{background:white;border-radius:var(--radius-xl);padding:20px;box-shadow:var(--shadow-card);border:2px solid transparent}
+.silent-card{border-color:var(--lavender)}.loud-card{border-color:var(--blush)}
+.alarm-icon{font-size:1.8rem;margin-bottom:8px}
+.alarm-card h3{font-size:1rem;font-weight:900;margin-bottom:6px}
+.alarm-card p{font-size:0.82rem;color:var(--text-mid);line-height:1.5;margin-bottom:14px}
+.alarm-controls{display:flex;align-items:center;gap:12px}
+.alarm-btn{background:var(--sage);color:white;border:none;border-radius:var(--radius-md);padding:10px 16px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:background 0.2s,transform 0.15s;display:flex;align-items:center;gap:6px}
+.alarm-btn.active{background:#c06060}
+.loud-alarm-btn{background:var(--brown-soft)}
+.loud-alarm-btn.active{background:#c06060}
+.alarm-btn:active{transform:scale(0.96)}
+.wave-viz{display:flex;align-items:center;gap:3px;height:30px;opacity:0.3;transition:opacity 0.3s}
+.wave-viz.playing{opacity:1}
+.wave-bar{width:4px;background:var(--sage);border-radius:2px;height:8px;transform-origin:bottom}
+.wave-viz.playing .wave-bar{animation:wave-dance 0.8s ease-in-out infinite}
+.wave-bar:nth-child(1){animation-delay:0s}.wave-bar:nth-child(2){animation-delay:0.1s}.wave-bar:nth-child(3){animation-delay:0.2s}.wave-bar:nth-child(4){animation-delay:0.05s}.wave-bar:nth-child(5){animation-delay:0.15s}.wave-bar:nth-child(6){animation-delay:0.25s}.wave-bar:nth-child(7){animation-delay:0.1s}.wave-bar:nth-child(8){animation-delay:0.2s}
+@keyframes wave-dance{0%,100%{height:6px}50%{height:24px}}
+.noise-title{font-size:0.95rem;font-weight:900;margin-bottom:12px;color:var(--text-dark)}
+.noise-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.noise-btn{background:var(--cream);border:2px solid var(--sage-bg);border-radius:var(--radius-md);padding:12px 8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer;color:var(--text-dark);transition:background 0.2s,border-color 0.2s,transform 0.15s}
+.noise-btn:active{background:var(--mint);border-color:var(--sage);transform:scale(0.96)}
+.deter-tip{background:var(--butter-light);border:2px solid var(--butter);border-radius:var(--radius-lg);padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
+.tip-icon{font-size:1.2rem;flex-shrink:0}
+.deter-tip p{font-size:0.82rem;color:var(--text-mid);line-height:1.5;font-weight:700}
+
+/* REPORT */
+.report-content{padding:20px 20px 40px;flex:1}
+.report-intro{color:var(--text-mid);font-weight:700;font-size:0.88rem;margin-bottom:20px;text-align:center}
+.location-row{display:flex;gap:8px}
+.location-row input{flex:1}
+.locate-btn{background:var(--sage);color:white;border:none;border-radius:var(--radius-md);padding:0 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;cursor:pointer;white-space:nowrap;transition:background 0.2s}
+.locate-btn:active{background:var(--mint-dark)}
+.location-status{font-size:0.78rem;color:var(--sage);margin-top:4px;font-weight:700;min-height:16px}
+.goose-counter{display:flex;align-items:center;gap:16px;background:var(--warm-white);border:2px solid var(--sage-bg);border-radius:var(--radius-lg);padding:12px 16px}
+.counter-btn{width:36px;height:36px;background:var(--sage-bg);border:none;border-radius:50%;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--sage);font-weight:900;line-height:1;transition:background 0.2s,transform 0.15s}
+.counter-btn:active{background:var(--mint);transform:scale(0.9)}
+.counter-display{flex:1;text-align:center}
+#gooseCount{font-size:2rem;font-weight:900;color:var(--text-dark);line-height:1}
+.counter-label{font-size:0.78rem;color:var(--text-light);font-weight:700;display:block}
+.situation-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.situation-btn{background:var(--cream);border:2px solid var(--sage-bg);border-radius:var(--radius-md);padding:10px 8px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.8rem;cursor:pointer;color:var(--text-mid);transition:all 0.2s}
+.situation-btn.active{background:var(--mint);border-color:var(--sage);color:var(--text-dark)}
+.recent-reports{margin-top:28px}
+.recent-reports h3{font-size:0.95rem;font-weight:900;margin-bottom:12px}
+.report-item{display:flex;align-items:center;gap:12px;background:white;border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow-card)}
+.report-badge{font-size:1.4rem}
+.report-info{flex:1}
+.report-loc{font-weight:800;font-size:0.85rem}
+.report-meta{font-size:0.75rem;color:var(--text-light);font-weight:600;margin-top:2px}
+.report-form{background:white;border-radius:var(--radius-xl);padding:20px;box-shadow:var(--shadow-card);margin-bottom:24px}
+.report-status{font-size:0.72rem;font-weight:800;padding:4px 10px;border-radius:20px}
+.report-status.pending{background:var(--butter-light);color:#a07830}
+.report-status.resolved{background:var(--mint);color:#3a7a5a}
+.report-status.inprogress{background:var(--blush-light);color:#a04040}
+
+/* LEARN */
+.learn-content{flex:1;display:flex;flex-direction:column}
+.learn-tabs{display:flex;background:white;border-bottom:2px solid var(--sage-bg);overflow-x:auto;flex-shrink:0}
+.learn-tabs::-webkit-scrollbar{display:none}
+.learn-tab{background:none;border:none;padding:12px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;color:var(--text-light);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:color 0.2s,border-color 0.2s;margin-bottom:-2px}
+.learn-tab.active{color:var(--sage);border-bottom-color:var(--sage)}
+.tab-content{display:none;padding:20px 20px 40px;overflow-y:auto;flex:1}
+.tab-content.active{display:block}
+.learn-card{background:white;border-radius:var(--radius-xl);padding:20px;margin-bottom:14px;box-shadow:var(--shadow-card)}
+.learn-card h3{font-size:0.95rem;font-weight:900;margin-bottom:10px}
+.learn-card p{font-size:0.85rem;color:var(--text-mid);line-height:1.6}
+.learn-card em{color:var(--sage);font-style:italic}
+.learn-card strong{color:var(--text-dark)}
+.warning-card{border-left:4px solid var(--blush)}
+.fact-emoji{font-size:2rem;margin-bottom:10px}
+.learn-list{padding-left:18px}
+.no-list{list-style:none;padding-left:0}
+.learn-list li{font-size:0.85rem;color:var(--text-mid);line-height:1.7;font-weight:600}
+.learn-goose-art{display:flex;justify-content:center;margin-bottom:14px}
+.goose-art-figure{font-size:3.5rem;text-align:center}
+.step-cards{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-num{width:28px;height:28px;flex-shrink:0;background:var(--sage);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.85rem}
+.step-text{font-size:0.83rem;color:var(--text-mid);line-height:1.5;padding-top:4px;font-weight:600}
+.difficulty-row{display:flex;gap:8px;margin-top:4px}
+.difficulty-badge{padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:800}
+.learn-badge{background:var(--mint);color:var(--mint-dark)}
+.intermediate-badge{background:var(--butter-light);color:#a07830}
+.strong-badge{background:var(--blush-light);color:#a04040}
+
+/* MAP */
+.map-content{flex:1;display:flex;flex-direction:column;padding:16px;gap:14px;overflow-y:auto}
+.map-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;flex-shrink:0}
+.map-filters::-webkit-scrollbar{display:none}
+.filter-btn{background:white;border:2px solid var(--sage-bg);border-radius:20px;padding:7px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;cursor:pointer;white-space:nowrap;color:var(--text-mid);transition:all 0.2s}
+.filter-btn.active{background:var(--sage);border-color:var(--sage);color:white}
+.map-placeholder{background:linear-gradient(145deg,#dce8e0,#c8dbd2);border-radius:var(--radius-xl);height:300px;position:relative;overflow:hidden;border:2px solid white;box-shadow:var(--shadow-card);flex-shrink:0}
+.map-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.3) 1px,transparent 1px);background-size:30px 30px}
+.map-label-top{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:0.7rem;font-weight:800;color:rgba(255,255,255,0.8);background:rgba(100,140,115,0.3);padding:2px 8px;border-radius:10px}
+.map-pin{position:absolute;transform:translate(-50%,-50%);cursor:pointer;transition:transform 0.2s;z-index:2}
+.map-pin:active{transform:translate(-50%,-50%) scale(1.3)}
+.pin-icon{background:white;width:36px;height:36px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 3px 10px rgba(0,0,0,0.15);border:2px solid rgba(255,255,255,0.8);animation:pin-bounce 3s ease-in-out infinite}
+.pin-poop .pin-icon{border-color:var(--butter)}
+.pin-agg .pin-icon{border-color:var(--blush)}
+.pin-nest .pin-icon{border-color:var(--mint)}
+.pin-road .pin-icon{border-color:var(--lavender)}
+@keyframes pin-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.map-you{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;z-index:3}
+.you-dot{width:14px;height:14px;background:var(--sage);border-radius:50%;border:3px solid white;box-shadow:0 0 0 4px rgba(138,171,155,0.3);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(138,171,155,0.3)}50%{box-shadow:0 0 0 8px rgba(138,171,155,0.1)}}
+.you-label{font-size:0.65rem;font-weight:900;color:var(--sage);background:white;padding:1px 5px;border-radius:6px}
+.pin-popup{background:white;border-radius:var(--radius-xl);padding:18px;box-shadow:var(--shadow-soft);position:relative;border:2px solid var(--sage-bg)}
+.popup-close{position:absolute;top:12px;right:14px;cursor:pointer;font-size:0.9rem;color:var(--text-light);width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--sage-bg);border-radius:50%}
+.popup-title{font-size:1rem;font-weight:900;margin-bottom:4px}
+.popup-type{font-size:0.85rem;color:var(--text-mid);margin-bottom:4px;font-weight:700}
+.popup-meta{font-size:0.78rem;color:var(--text-light);font-weight:600}
+.popup-status{display:inline-block;margin-top:8px;font-size:0.75rem;font-weight:800;padding:4px 12px;border-radius:20px;background:var(--butter-light);color:#a07830}
+.popup-volunteer-btn{margin-top:12px;width:100%;background:var(--sage);color:white;border:none;border-radius:var(--radius-md);padding:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.85rem;cursor:pointer;transition:background 0.2s}
+.popup-volunteer-btn:active{background:var(--mint-dark)}
+.map-legend{display:flex;gap:12px;flex-wrap:wrap;background:white;border-radius:var(--radius-lg);padding:12px 16px;box-shadow:var(--shadow-card)}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.75rem;font-weight:700;color:var(--text-mid)}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot-poop{background:var(--butter);border:2px solid #c0a040}
+.dot-agg{background:var(--blush);border:2px solid #c06060}
+.dot-nest{background:var(--mint);border:2px solid var(--mint-dark)}
+.dot-road{background:var(--lavender);border:2px solid #9080c0}
+.report-from-map-btn{background:linear-gradient(135deg,var(--sage) 0%,var(--mint-dark) 100%);color:white;border:none;border-radius:var(--radius-lg);padding:14px;font-family:'Nunito',sans-serif;font-weight:900;font-size:0.9rem;cursor:pointer;box-shadow:0 4px 16px rgba(109,184,154,0.4);transition:transform 0.2s;flex-shrink:0}
+.report-from-map-btn:active{transform:scale(0.98)}
+
+/* FEEDBACK / BUG */
+.simple-form-content{padding:28px 24px 48px;flex:1}
+.form-goose-art{text-align:center;font-size:4rem;margin-bottom:16px;animation:goose-bob 2s ease-in-out infinite}
+.simple-form-content>p{color:var(--text-mid);font-size:0.88rem;font-weight:700;text-align:center;margin-bottom:24px;line-height:1.5}
+.rating-row{display:flex;gap:12px;justify-content:center;padding:8px 0}
+.rating-emoji{font-size:2.2rem;cursor:pointer;transition:transform 0.2s,filter 0.2s;filter:grayscale(0.5)}
+.rating-emoji.selected{transform:scale(1.3);filter:grayscale(0)}
+.rating-emoji:hover{transform:scale(1.15);filter:grayscale(0)}
+
+/* TOAST */
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text-dark);color:white;padding:12px 24px;border-radius:30px;font-size:0.88rem;font-weight:800;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);z-index:100;white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* DESKTOP */
+@media(min-width:480px){
+  #app{border-radius:var(--radius-xl);margin:20px auto;height:calc(100vh - 40px);box-shadow:0 20px 60px rgba(0,0,0,0.15),0 0 0 1px rgba(255,255,255,0.5);overflow:hidden}
+  body{display:flex;align-items:flex-start;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#b5cfc4 0%,#c8dbd2 50%,#d4e5dd 100%)}
+}
+@media(min-width:768px){
+  body{align-items:center}
+  #app{height:812px;max-height:calc(100vh - 40px)}
+}
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="home-bg"></div>
+    <header class="home-header">
+      <div class="logo-wrap">
+        <div class="logo-goose">🪿</div>
+        <h1 class="logo-text">Lose-A-Goosey</h1>
+      </div>
+      <p class="tagline">Help deter and clean up safely after geese</p>
+    </header>
+    <div class="home-grid">
+      <button class="home-card card-report" onclick="goTo('screen-report')">
+        <div class="card-icon">📍</div>
+        <div class="card-label">Report a<br/>Sighting</div>
+      </button>
+      <button class="home-card card-deter" onclick="goTo('screen-deter')">
+        <div class="card-icon">🔊</div>
+        <div class="card-label">Deter a<br/>Goose</div>
+      </button>
+      <button class="home-card card-learn" onclick="goTo('screen-learn')">
+        <div class="card-icon">📚</div>
+        <div class="card-label">Goose &amp;<br/>Environment</div>
+      </button>
+      <button class="home-card card-map" onclick="goTo('screen-map')">
+        <div class="card-icon">🗺️</div>
+        <div class="card-label">Local Goose<br/>Map</div>
+      </button>
+      <button class="home-card card-feedback" onclick="goTo('screen-feedback')">
+        <div class="card-icon">💬</div>
+        <div class="card-label">Leave<br/>Feedback</div>
+      </button>
+      <button class="home-card card-bug" onclick="goTo('screen-bug')">
+        <div class="card-icon">🐛</div>
+        <div class="card-label">Report a<br/>Bug</div>
+      </button>
+    </div>
+    <div class="geese-parade">
+      <div class="parade-goose g1">🪿</div>
+      <div class="parade-goose g2">🪿</div>
+      <div class="parade-goose g3">🪿</div>
+    </div>
+    <footer class="home-footer"><p>Made with 🤍 by Lose-A-Goosey</p></footer>
+  </div>
+
+  <!-- DETER -->
+  <div class="screen" id="screen-deter">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home')">‹</button>
+      <h2>Deter a Goose</h2>
+      <div class="header-goose">🪿</div>
+    </div>
+    <div class="deter-content">
+      <p class="deter-intro">Choose a deterrent sound to keep geese away safely!</p>
+      <div class="alarm-cards">
+        <div class="alarm-card silent-card">
+          <div class="alarm-icon">🔕</div>
+          <h3>Silent Alarm</h3>
+          <p>Near-ultrasonic frequency — barely audible to humans, effective for apartment parking lots and quiet areas</p>
+          <div class="alarm-controls">
+            <button class="alarm-btn" id="silentBtn" onclick="toggleAlarm('silent')">
+              <span class="btn-icon">▶</span> Start Silent Alarm
+            </button>
+            <div class="wave-viz" id="silentWave">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="alarm-card loud-card">
+          <div class="alarm-icon">📢</div>
+          <h3>Loud Alarm</h3>
+          <p>Aggressive goose distress call — use outdoors or near roads where noise isn't a concern</p>
+          <div class="alarm-controls">
+            <button class="alarm-btn loud-alarm-btn" id="loudBtn" onclick="toggleAlarm('loud')">
+              <span class="btn-icon">▶</span> Start Loud Alarm
+            </button>
+            <div class="wave-viz" id="loudWave">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              <div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="noise-grid">
+        <h3 class="noise-title">Quick Deterrent Sounds</h3>
+        <div class="noise-buttons">
+          <button class="noise-btn" onclick="playNoise('honk')">🦆 Predator Honk</button>
+          <button class="noise-btn" onclick="playNoise('clap')">👏 Loud Clap</button>
+          <button class="noise-btn" onclick="playNoise('hiss')">🐍 Snake Hiss</button>
+          <button class="noise-btn" onclick="playNoise('dog')">🐕 Dog Bark</button>
+        </div>
+      </div>
+      <div class="deter-tip">
+        <div class="tip-icon">💡</div>
+        <p>Never feed geese — it encourages them to stay. Move slowly and don't corner them.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="screen" id="screen-report">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home')">‹</button>
+      <h2>Report a Sighting</h2>
+      <div class="header-goose">🪿</div>
+    </div>
+    <div class="report-content">
+      <p class="report-intro">Spotted some geese? Help our volunteers track and assist!</p>
+      <div class="report-form">
+        <div class="form-group">
+          <label>📍 Location</label>
+          <div class="location-row">
+            <input type="text" id="locationInput" placeholder="Enter address or area..." />
+            <button class="locate-btn" onclick="detectLocation()">📡 Detect</button>
+          </div>
+          <div id="locationStatus" class="location-status"></div>
+        </div>
+        <div class="form-group">
+          <label>🦢 How many geese?</label>
+          <div class="goose-counter">
+            <button class="counter-btn" onclick="changeCount(-1)">−</button>
+            <div class="counter-display">
+              <span id="gooseCount">1</span>
+              <span class="counter-label">goose(es)</span>
+            </div>
+            <button class="counter-btn" onclick="changeCount(1)">+</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>⚠️ Situation Type</label>
+          <div class="situation-grid">
+            <button class="situation-btn active" onclick="selectSituation(this,'Goose poop in area')">💩 Goose Poop</button>
+            <button class="situation-btn" onclick="selectSituation(this,'Aggressive goose')">😤 Aggressive</button>
+            <button class="situation-btn" onclick="selectSituation(this,'Blocking traffic')">🚗 Blocking Road</button>
+            <button class="situation-btn" onclick="selectSituation(this,'Nesting area')">🥚 Nesting</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>📝 Additional Notes</label>
+          <textarea id="reportNotes" placeholder="Any extra details volunteers should know..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitReport()">🪿 Submit Sighting Report</button>
+      </div>
+      <div class="recent-reports">
+        <h3>Recent Reports Nearby</h3>
+        <div class="report-item">
+          <div class="report-badge">💩</div>
+          <div class="report-info">
+            <div class="report-loc">Riverside Park Parking Lot</div>
+            <div class="report-meta">~3 geese · 20 min ago</div>
+          </div>
+          <div class="report-status pending">Pending</div>
+        </div>
+        <div class="report-item">
+          <div class="report-badge">🚗</div>
+          <div class="report-info">
+            <div class="report-loc">Main St &amp; 4th Ave</div>
+            <div class="report-meta">~7 geese · 1 hr ago</div>
+          </div>
+          <div class="report-status resolved">Resolved</div>
+        </div>
+        <div class="report-item">
+          <div class="report-badge">🥚</div>
+          <div class="report-info">
+            <div class="report-loc">Lakeview Apartments</div>
+            <div class="report-meta">~2 geese · 3 hrs ago</div>
+          </div>
+          <div class="report-status inprogress">In Progress</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEARN -->
+  <div class="screen" id="screen-learn">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home')">‹</button>
+      <h2>Goose Education</h2>
+      <div class="header-goose">🪿</div>
+    </div>
+    <div class="learn-content">
+      <div class="learn-tabs">
+        <button class="learn-tab active" onclick="switchTab(this,'tab-geese')">About Geese</button>
+        <button class="learn-tab" onclick="switchTab(this,'tab-handling')">Handling</button>
+        <button class="learn-tab" onclick="switchTab(this,'tab-cleanup')">Cleanup</button>
+        <button class="learn-tab" onclick="switchTab(this,'tab-poop')">Poop Dangers</button>
+      </div>
+      <div class="tab-content active" id="tab-geese">
+        <div class="learn-card">
+          <div class="learn-goose-art"><div class="goose-art-figure">🪿</div></div>
+          <h3>Canada Geese 101</h3>
+          <p>Canada geese (<em>Branta canadensis</em>) are large waterfowl native to North America. They've adapted remarkably well to urban environments — parks, golf courses, and office complexes provide everything they need: grass, water, and fewer predators.</p>
+        </div>
+        <div class="learn-card">
+          <div class="fact-emoji">🌿</div>
+          <h3>Their Environment Impact</h3>
+          <p>Each goose can produce up to <strong>2 lbs of droppings per day</strong>, which introduces nitrogen and phosphorus into waterways, contributing to algae blooms and harming aquatic ecosystems.</p>
+        </div>
+        <div class="learn-card">
+          <div class="fact-emoji">💚</div>
+          <h3>Why We Coexist Safely</h3>
+          <p>Canada geese are protected under the Migratory Bird Treaty Act. Harming them is illegal — that's why deterrence and education matter so much. We can live alongside them with the right tools!</p>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-handling">
+        <div class="learn-card warning-card">
+          <div class="fact-emoji">⚠️</div>
+          <h3>Never Approach Aggressively</h3>
+          <p>Geese are protective of their territory, especially during nesting season (March–June). An aggressive goose will hiss, flap wings, and may chase you.</p>
+        </div>
+        <div class="learn-card">
+          <div class="learn-goose-art"><div class="goose-art-figure">🪿</div></div>
+          <h3>Safe Deterrence Steps</h3>
+          <ol class="learn-list">
+            <li>Stand tall and make yourself look large</li>
+            <li>Maintain eye contact — don't turn your back</li>
+            <li>Slowly back away without running</li>
+            <li>Use our deterrent sounds app feature</li>
+            <li>Use an umbrella or jacket to create a visual barrier</li>
+          </ol>
+        </div>
+        <div class="learn-card">
+          <div class="fact-emoji">🚫</div>
+          <h3>What NOT to Do</h3>
+          <ul class="learn-list no-list">
+            <li>❌ Never feed geese bread or human food</li>
+            <li>❌ Don't corner or trap a goose</li>
+            <li>❌ Avoid sudden movements near nesting areas</li>
+            <li>❌ Don't let pets chase geese</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-cleanup">
+        <div class="learn-card">
+          <div class="learn-goose-art"><div class="goose-art-figure">🪿</div></div>
+          <h3>How to Clean Up Goose Droppings</h3>
+          <div class="step-cards">
+            <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Gear up</strong> — wear disposable gloves and a mask</div></div>
+            <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Don't dry sweep</strong> — mist with water first to avoid inhaling particles</div></div>
+            <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Scoop and bag</strong> — use a shovel or paper towels into sealed bags</div></div>
+            <div class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Disinfect</strong> — use a pet-safe enzymatic cleaner on the area</div></div>
+            <div class="step-item"><div class="step-num">5</div><div class="step-text"><strong>Wash hands</strong> thoroughly with soap for 20+ seconds</div></div>
+          </div>
+        </div>
+        <div class="difficulty-row">
+          <div class="difficulty-badge learn-badge">Learn</div>
+          <div class="difficulty-badge intermediate-badge">Intermediate</div>
+          <div class="difficulty-badge strong-badge">Strong</div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-poop">
+        <div class="learn-card warning-card">
+          <div class="fact-emoji">⚠️</div>
+          <h3>Health Risks from Droppings</h3>
+          <p>Goose droppings can harbor <strong>E. coli, Salmonella, Listeria,</strong> and <em>Cryptosporidium</em> — all dangerous to humans, especially children and immunocompromised individuals.</p>
+        </div>
+        <div class="learn-card">
+          <div class="fact-emoji">🤧</div>
+          <h3>Respiratory Risk</h3>
+          <p>Dried droppings can become airborne. Inhaling the particles may cause respiratory issues or spread histoplasmosis, a fungal lung infection.</p>
+        </div>
+        <div class="learn-card">
+          <div class="fact-emoji">💧</div>
+          <h3>Water Contamination</h3>
+          <p>Rain washes droppings into storm drains and waterways, contaminating local ponds, lakes, and drinking water sources. This is why reporting clusters of geese near water matters!</p>
+        </div>
+        <div class="learn-card">
+          <div class="fact-emoji">🧒</div>
+          <h3>Keep Kids Safe</h3>
+          <ul class="learn-list">
+            <li>Keep children away from heavily soiled areas</li>
+            <li>Wash hands after playing near ponds</li>
+            <li>Don't let toddlers put grass in their mouths near goose zones</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="screen" id="screen-map">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home')">‹</button>
+      <h2>Local Goose Map</h2>
+      <div class="header-goose">🪿</div>
+    </div>
+    <div class="map-content">
+      <div class="map-filters">
+        <button class="filter-btn active" onclick="filterMap(this,'all')">All</button>
+        <button class="filter-btn" onclick="filterMap(this,'poop')">💩 Poop</button>
+        <button class="filter-btn" onclick="filterMap(this,'aggressive')">😤 Aggressive</button>
+        <button class="filter-btn" onclick="filterMap(this,'nesting')">🥚 Nesting</button>
+      </div>
+      <div class="map-placeholder">
+        <div class="map-grid-bg"></div>
+        <div class="map-label-top">↑ North</div>
+        <div class="map-pins">
+          <div class="map-pin pin-poop" style="left:30%;top:25%" onclick="showPin('Riverside Park','💩 Goose poop','3 geese · 20 min ago','Pending')"><div class="pin-icon">💩</div></div>
+          <div class="map-pin pin-road" style="left:60%;top:40%" onclick="showPin('Main St & 4th','🚗 Blocking traffic','7 geese · 1 hr ago','Resolved')"><div class="pin-icon">🚗</div></div>
+          <div class="map-pin pin-nest" style="left:45%;top:60%" onclick="showPin('Lakeview Apts','🥚 Nesting','2 geese · 3 hrs ago','In Progress')"><div class="pin-icon">🥚</div></div>
+          <div class="map-pin pin-poop" style="left:75%;top:20%" onclick="showPin('City Hall Plaza','💩 Goose poop','5 geese · 4 hrs ago','Resolved')"><div class="pin-icon">💩</div></div>
+          <div class="map-pin pin-agg" style="left:20%;top:65%" onclick="showPin('Oak Grove Trail','😤 Aggressive goose','1 goose · 30 min ago','Pending')"><div class="pin-icon">😤</div></div>
+        </div>
+        <div class="map-you" style="left:50%;top:50%">
+          <div class="you-dot"></div>
+          <div class="you-label">You</div>
+        </div>
+      </div>
+      <div class="pin-popup" id="pinPopup" style="display:none">
+        <div class="popup-close" onclick="closePin()">✕</div>
+        <div class="popup-title" id="popupTitle"></div>
+        <div class="popup-type" id="popupType"></div>
+        <div class="popup-meta" id="popupMeta"></div>
+        <div class="popup-status" id="popupStatus"></div>
+        <button class="popup-volunteer-btn">🤝 Volunteer for Cleanup</button>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot dot-poop"></span> Goose Poop</div>
+        <div class="legend-item"><span class="legend-dot dot-agg"></span> Aggressive</div>
+        <div class="legend-item"><span class="legend-dot dot-nest"></span> Nesting</div>
+        <div class="legend-item"><span class="legend-dot dot-road"></span> Blocking Road</div>
+      </div>
+      <button class="report-from-map-btn" onclick="goTo('screen-report')">+ Report New Sighting</button>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="screen" id="screen-feedback">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home')">‹</button>
+      <h2>Leave Feedback</h2>
+      <div class="header-goose">🪿</div>
+    </div>
+    <div class="simple-form-content">
+      <div class="form-goose-art">🪿</div>
+      <p>We'd love to hear from you! Your feedback helps us make Lose-A-Goosey better for everyone.</p>
+      <div class="form-group">
+        <label>How happy are you with the app?</label>
+        <div class="rating-row" id="ratingRow">
+          <span class="rating-emoji" onclick="setRating(1)">😞</span>
+          <span class="rating-emoji" onclick="setRating(2)">😐</span>
+          <span class="rating-emoji" onclick="setRating(3)">🙂</span>
+          <span class="rating-emoji" onclick="setRating(4)">😄</span>
+          <span class="rating-emoji" onclick="setRating(5)">🤩</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your feedback</label>
+        <textarea placeholder="Tell us what you think! What do you love? What could be better?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Email (optional)</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+      <button class="submit-btn" onclick="submitFeedback()">Send Feedback 💌</button>
+    </div>
+  </div>
+
+  <!-- BUG REPORT -->
+  <div class="screen" id="screen-bug">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('screen-home')">‹</button>
+      <h2>Report a Bug</h2>
+      <div class="header-goose">🪿</div>
+    </div>
+    <div class="simple-form-content">
+      <div class="form-goose-art">🐛</div>
+      <p>Found a bug in our app? Let us know and we'll squash it faster than a goose chases a picnic!</p>
+      <div class="form-group">
+        <label>Bug Type</label>
+        <select>
+          <option>App crash / freeze</option>
+          <option>Sound not working</option>
+          <option>Map not loading</option>
+          <option>Report submission failing</option>
+          <option>Display / visual issue</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Describe the bug</label>
+        <textarea placeholder="What happened? What did you expect to happen? Steps to reproduce..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Device / Browser</label>
+        <input type="text" placeholder="e.g. iPhone 14 / Safari" />
+      </div>
+      <div class="form-group">
+        <label>Email (for follow-up)</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+      <button class="submit-btn" onclick="submitBug()">Submit Bug Report 🐛</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+let currentScreen='screen-home';
+let gooseCount=1;
+let selectedSituation='Goose poop in area';
+let selectedRating=0;
+let activeAlarms={silent:false,loud:false};
+let audioCtx=null;
+let activeNodes={silent:null,loud:null};
+
+function goTo(screenId){
+  const current=document.getElementById(currentScreen);
+  const next=document.getElementById(screenId);
+  if(!next||screenId===currentScreen)return;
+  if(screenId==='screen-home'){
+    current.classList.remove('active');
+    current.style.transform='translateX(100%)';
+    current.style.transition='transform 0.35s cubic-bezier(0.4,0,0.2,1)';
+    next.classList.add('active');
+    next.style.transform='';
+    next.style.transition='';
+  } else {
+    current.style.transform='translateX(-30%)';
+    current.style.transition='transform 0.35s cubic-bezier(0.4,0,0.2,1)';
+    next.style.transform='translateX(100%)';
+    next.style.transition='none';
+    next.classList.add('active');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      next.style.transition='transform 0.35s cubic-bezier(0.4,0,0.2,1)';
+      next.style.transform='translateX(0)';
+    }));
+    setTimeout(()=>{
+      current.classList.remove('active');
+      current.style.transform='';
+      current.style.transition='';
+    },350);
+  }
+  currentScreen=screenId;
+  setTimeout(()=>{next.scrollTop=0;},100);
+}
+
+function getAudioContext(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function stopAlarmNode(type){
+  if(activeNodes[type]){
+    try{activeNodes[type].oscillator&&activeNodes[type].oscillator.stop();activeNodes[type].gainNode&&activeNodes[type].gainNode.disconnect();}catch(e){}
+    activeNodes[type]=null;
+  }
+}
+
+function startSilentAlarm(){
+  const ctx=getAudioContext();
+  const oscillator=ctx.createOscillator();
+  const gainNode=ctx.createGain();
+  oscillator.type='sine';
+  oscillator.frequency.setValueAtTime(16000,ctx.currentTime);
+  gainNode.gain.setValueAtTime(0.4,ctx.currentTime);
+  oscillator.connect(gainNode);gainNode.connect(ctx.destination);
+  oscillator.start();
+  activeNodes.silent={oscillator,gainNode};
+}
+
+function startLoudAlarm(){
+  const ctx=getAudioContext();
+  function playHonk(){
+    if(!activeAlarms.loud)return;
+    const osc=ctx.createOscillator();const gain=ctx.createGain();const now=ctx.currentTime;
+    osc.type='sawtooth';
+    osc.frequency.setValueAtTime(280,now);osc.frequency.exponentialRampToValueAtTime(220,now+0.15);osc.frequency.exponentialRampToValueAtTime(280,now+0.3);
+    gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(0.6,now+0.05);gain.gain.setValueAtTime(0.6,now+0.25);gain.gain.linearRampToValueAtTime(0,now+0.35);
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+0.4);
+    activeNodes.loud={oscillator:osc,gainNode:gain};
+    setTimeout(()=>{if(activeAlarms.loud)playHonk();},600);
+  }
+  playHonk();
+}
+
+function toggleAlarm(type){
+  const btn=document.getElementById(type==='silent'?'silentBtn':'loudBtn');
+  const wave=document.getElementById(type==='silent'?'silentWave':'loudWave');
+  if(activeAlarms[type]){
+    activeAlarms[type]=false;stopAlarmNode(type);
+    btn.innerHTML=`<span class="btn-icon">▶</span> Start ${type==='silent'?'Silent':'Loud'} Alarm`;
+    btn.classList.remove('active');wave.classList.remove('playing');
+  } else {
+    const other=type==='silent'?'loud':'silent';
+    if(activeAlarms[other]){
+      activeAlarms[other]=false;stopAlarmNode(other);
+      const ob=document.getElementById(other==='silent'?'silentBtn':'loudBtn');
+      const ow=document.getElementById(other==='silent'?'silentWave':'loudWave');
+      ob.innerHTML=`<span class="btn-icon">▶</span> Start ${other==='silent'?'Silent':'Loud'} Alarm`;
+      ob.classList.remove('active');ow.classList.remove('playing');
+    }
+    activeAlarms[type]=true;
+    btn.innerHTML=`■ Stop ${type==='silent'?'Silent':'Loud'} Alarm`;
+    btn.classList.add('active');wave.classList.add('playing');
+    if(type==='silent')startSilentAlarm();else startLoudAlarm();
+  }
+}
+
+function playNoise(type){
+  const ctx=getAudioContext();const now=ctx.currentTime;
+  if(type==='honk'){
+    [0,400].forEach((delay,i)=>{setTimeout(()=>{
+      const osc=ctx.createOscillator();const gain=ctx.createGain();const t=ctx.currentTime;
+      osc.type='sawtooth';osc.frequency.setValueAtTime(300,t);osc.frequency.exponentialRampToValueAtTime(200,t+0.2);
+      gain.gain.setValueAtTime(0.5,t);gain.gain.linearRampToValueAtTime(0,t+0.3);
+      osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+0.35);
+    },delay);});
+  } else if(type==='clap'){
+    const sz=ctx.sampleRate*0.15;const buf=ctx.createBuffer(1,sz,ctx.sampleRate);const d=buf.getChannelData(0);
+    for(let i=0;i<sz;i++)d[i]=(Math.random()*2-1)*(1-i/sz);
+    const src=ctx.createBufferSource();const gain=ctx.createGain();src.buffer=buf;
+    gain.gain.setValueAtTime(1.2,now);gain.gain.exponentialRampToValueAtTime(0.001,now+0.15);
+    src.connect(gain);gain.connect(ctx.destination);src.start();
+  } else if(type==='hiss'){
+    const sz=ctx.sampleRate*0.8;const buf=ctx.createBuffer(1,sz,ctx.sampleRate);const d=buf.getChannelData(0);
+    for(let i=0;i<sz;i++)d[i]=Math.random()*2-1;
+    const src=ctx.createBufferSource();const flt=ctx.createBiquadFilter();const gain=ctx.createGain();
+    src.buffer=buf;flt.type='bandpass';flt.frequency.setValueAtTime(4000,now);flt.Q.setValueAtTime(0.5,now);
+    gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(0.4,now+0.1);gain.gain.setValueAtTime(0.4,now+0.5);gain.gain.linearRampToValueAtTime(0,now+0.8);
+    src.connect(flt);flt.connect(gain);gain.connect(ctx.destination);src.start();
+  } else if(type==='dog'){
+    [0,300].forEach((delay,i)=>{setTimeout(()=>{
+      const osc=ctx.createOscillator();const gain=ctx.createGain();const t=ctx.currentTime;
+      osc.type='square';osc.frequency.setValueAtTime(220-i*20,t);osc.frequency.exponentialRampToValueAtTime(120-i*10,t+0.15);
+      gain.gain.setValueAtTime(0.6-i*0.1,t);gain.gain.exponentialRampToValueAtTime(0.001,t+0.2);
+      osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+0.25);
+    },delay);});
+  }
+  const names={honk:'Predator Honk 🦆',clap:'Loud Clap 👏',hiss:'Snake Hiss 🐍',dog:'Dog Bark 🐕'};
+  showToast(`Playing: ${names[type]} 🔊`);
+}
+
+function changeCount(delta){
+  gooseCount=Math.max(1,Math.min(99,gooseCount+delta));
+  document.getElementById('gooseCount').textContent=gooseCount;
+}
+
+function selectSituation(btn,situation){
+  document.querySelectorAll('.situation-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');selectedSituation=situation;
+}
+
+function detectLocation(){
+  const status=document.getElementById('locationStatus');
+  status.textContent='📡 Detecting your location...';
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos=>{const{latitude,longitude}=pos.coords;document.getElementById('locationInput').value=`${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;status.textContent='✅ Location detected!';setTimeout(()=>status.textContent='',2000);},
+      ()=>{status.textContent='⚠️ Unable to detect. Please enter manually.';setTimeout(()=>status.textContent='',3000);}
+    );
+  } else {status.textContent='⚠️ Geolocation not supported.';setTimeout(()=>status.textContent='',3000);}
+}
+
+function submitReport(){
+  const loc=document.getElementById('locationInput').value.trim();
+  if(!loc){showToast('⚠️ Please enter a location!');return;}
+  showToast('✅ Report submitted! Thank you!');
+  setTimeout(()=>goTo('screen-home'),1200);
+}
+
+function switchTab(btn,tabId){
+  document.querySelectorAll('.learn-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');document.getElementById(tabId).classList.add('active');
+}
+
+function filterMap(btn,type){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.map-pin').forEach(pin=>{
+    const match=type==='all'||(type==='poop'&&pin.classList.contains('pin-poop'))||(type==='aggressive'&&pin.classList.contains('pin-agg'))||(type==='nesting'&&pin.classList.contains('pin-nest'));
+    pin.style.opacity=match?'1':'0.2';pin.style.pointerEvents=match?'auto':'none';
+  });
+}
+
+function showPin(title,type,meta,status){
+  document.getElementById('popupTitle').textContent=title;
+  document.getElementById('popupType').textContent=type;
+  document.getElementById('popupMeta').textContent=meta;
+  const el=document.getElementById('popupStatus');el.textContent=status;
+  el.style.background=status==='Resolved'?'#c8e8d4':status==='In Progress'?'#fde8e8':'#fff8dc';
+  el.style.color=status==='Resolved'?'#3a7a5a':status==='In Progress'?'#a04040':'#a07830';
+  document.getElementById('pinPopup').style.display='block';
+}
+
+function closePin(){document.getElementById('pinPopup').style.display='none';}
+
+function setRating(value){
+  selectedRating=value;
+  document.querySelectorAll('.rating-emoji').forEach((el,i)=>el.classList.toggle('selected',i<value));
+}
+
+function submitFeedback(){
+  if(!selectedRating){showToast('⚠️ Please select a rating!');return;}
+  showToast('💌 Feedback sent! Thank you!');
+  setTimeout(()=>goTo('screen-home'),1200);
+}
+
+function submitBug(){showToast('🐛 Bug report submitted! Thank you!');setTimeout(()=>goTo('screen-home'),1200);}
+
+function showToast(message){
+  const toast=document.getElementById('toast');toast.textContent=message;
+  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>

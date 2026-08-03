@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lose-A-Goosey – Free Goose Deterrent App</title>
+  <meta name="description" content="Lose-A-Goosey is a free app that helps you deter geese humanely using sound alarms, a live goose map, and goose education resources. Free download on the App Store." />
+  <meta name="keywords" content="goose deterrent app, how to get rid of geese, goose alarm, humane goose deterrent, geese map, goose sounds, free goose app, lose a goosey, cottagecore goose app, canada goose deterrent" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Lose-A-Goosey" />
+  <link rel="canonical" href="https://loseagoosey.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://loseagoosey.com/" />
+  <meta property="og:title" content="Lose-A-Goosey – Free Goose Deterrent App" />
+  <meta property="og:description" content="Cute, free, and effective! Deter geese with sound alarms, learn about geese, and view live goose sightings on our community map." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lose-A-Goosey","operatingSystem":"iOS, Android, Web","applicationCategory":"UtilitiesApplication","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"7.99","priceCurrency":"USD","name":"Premium Monthly"},{"@type":"Offer","price":"15.00","priceCurrency":"USD","name":"Lifetime Ad-Free"}],"description":"A free goose deterrent app featuring sound alarms, live goose sighting maps, and environmental education.","url":"https://loseagoosey.com"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --sage: #8baa92;
+  --sage-light: #a8c2ae;
+  --sage-dark: #6b8f73;
+  --bg: #b8cfc4;
+  --bg-card: #d4e4da;
+  --cream: #f5f0e8;
+  --pink: #e8a0b0;
+  --pink-light: #f2c4ce;
+  --yellow: #e8c97a;
+  --yellow-light: #f5e0a0;
+  --brown: #8b6b5a;
+  --text: #4a3f35;
+  --text-light: #7a6a5e;
+  --white: #fefcf8;
+  --shadow: rgba(74,63,53,0.12);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',Georgia,serif;background-color:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+
+/* custom cursor */
+.cursor{position:fixed;pointer-events:none;z-index:9999;font-size:1.4rem;transform:translate(-50%,-50%);transition:transform 0.1s;will-change:transform}
+.cursor-trail{position:fixed;pointer-events:none;z-index:9998;font-size:0.8rem;opacity:0;transition:opacity 0.4s;will-change:transform}
+
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg-card)}
+::-webkit-scrollbar-thumb{background:var(--sage-light);border-radius:4px}
+
+/* ── FLOATING GEESE LAYER ── */
+#goose-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floater{position:absolute;font-size:1.6rem;opacity:0;animation:floatAcross linear infinite}
+@keyframes floatAcross{
+  0%{transform:translateX(-80px) translateY(0px) scaleX(1);opacity:0}
+  5%{opacity:0.22}
+  45%{transform:translateX(45vw) translateY(-60px) scaleX(1)}
+  50%{transform:translateX(50vw) translateY(-60px) scaleX(-1)}
+  95%{opacity:0.22}
+  100%{transform:translateX(110vw) translateY(20px) scaleX(-1);opacity:0}
+}
+
+/* ── PARTICLE CANVAS ── */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.35}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(184,207,196,0.82);backdrop-filter:blur(16px);border-bottom:1.5px solid rgba(139,170,146,0.3);padding:0.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Caveat',cursive;font-size:1.65rem;font-weight:700;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:0.4rem;text-shadow:0 2px 8px rgba(74,63,53,0.15)}
+.nav-logo .nav-goose{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
+.nav-links a{font-family:'Lora',serif;font-size:0.88rem;color:var(--text);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1.5px;background:var(--pink);transform:scaleX(0);transition:transform 0.25s;transform-origin:left}
+.nav-links a:hover{color:var(--sage-dark)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{background:var(--sage-dark)!important;color:var(--white)!important;padding:0.5rem 1.3rem;border-radius:50px;transition:background 0.2s,transform 0.2s!important}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--sage)!important;transform:translateY(-1px)!important}
+
+/* ── HERO ── */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 5vw 4rem;overflow:hidden}
+.hero-bg-orbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);animation:orbPulse ease-in-out infinite}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(232,160,176,0.28),transparent 70%);top:-10%;left:-5%;animation-duration:8s}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(232,201,122,0.2),transparent 70%);bottom:10%;right:0%;animation-duration:10s;animation-delay:-3s}
+.orb3{width:350px;height:350px;background:radial-gradient(circle,rgba(139,170,146,0.3),transparent 70%);top:40%;left:30%;animation-duration:12s;animation-delay:-6s}
+@keyframes orbPulse{0%,100%{transform:scale(1) translate(0,0);opacity:0.8}50%{transform:scale(1.15) translate(10px,-10px);opacity:1}}
+
+.hero-eyebrow{font-family:'Caveat',cursive;font-size:1.15rem;color:var(--pink-light);letter-spacing:0.1em;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.5rem;justify-content:center;animation:fadeUp 0.9s ease both}
+.hero h1{font-family:'Caveat',cursive;font-size:clamp(3.5rem,7vw,6.5rem);font-weight:700;color:var(--white);line-height:1.05;text-shadow:2px 4px 20px rgba(74,63,53,0.2);animation:fadeUp 0.9s 0.1s ease both;margin-bottom:1.2rem}
+.hero h1 em{font-style:italic;color:var(--yellow-light);display:inline-block;animation:wiggle 3s 1.5s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.hero-sub{font-size:1.1rem;line-height:1.8;color:rgba(254,252,248,0.9);max-width:580px;animation:fadeUp 0.9s 0.2s ease both;margin-bottom:2rem;margin-left:auto;margin-right:auto}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 0.9s 0.3s ease both;justify-content:center}
+.btn-primary{background:var(--white);color:var(--sage-dark);padding:0.95rem 2.2rem;border-radius:50px;font-family:'Lora',serif;font-weight:500;font-size:1rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.25s;box-shadow:0 6px 24px rgba(74,63,53,0.18)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(74,63,53,0.22);background:var(--cream)}
+.btn-secondary{background:transparent;color:var(--white);padding:0.95rem 2.2rem;border-radius:50px;border:1.5px solid rgba(254,252,248,0.5);font-family:'Lora',serif;font-size:1rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.25s}
+.btn-secondary:hover{background:rgba(254,252,248,0.12);border-color:var(--white);transform:translateY(-2px)}
+.hero-scroll{margin-top:3.5rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(254,252,248,0.5);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;font-family:'Lora',serif;animation:fadeUp 0.9s 0.6s ease both}
+.scroll-arrow{font-size:1.2rem;animation:scrollBounce 1.8s ease-in-out infinite}
+@keyframes scrollBounce{0%,100%{transform:translateY(0);opacity:0.5}50%{transform:translateY(6px);opacity:1}}
+
+/* stats strip */
+.stats-strip{background:rgba(107,143,115,0.9);backdrop-filter:blur(10px);padding:1.2rem 5vw;display:flex;justify-content:center;gap:4rem;border-bottom:1px solid rgba(255,255,255,0.1);position:relative;z-index:2}
+.stat-item{text-align:center}
+.stat-num{font-family:'Caveat',cursive;font-size:2rem;font-weight:700;color:var(--yellow-light);display:block;line-height:1}
+.stat-label{font-size:0.75rem;color:rgba(254,252,248,0.75);letter-spacing:0.05em;text-transform:uppercase;margin-top:0.2rem;display:block}
+
+/* ── SECTION BASE ── */
+section{position:relative;z-index:1}
+.section-inner{max-width:1200px;margin:0 auto;padding:5.5rem 5vw}
+.section-label{font-family:'Caveat',cursive;font-size:1rem;color:var(--pink);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem}
+.section-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--white);line-height:1.2;margin-bottom:0.9rem;text-shadow:1px 2px 10px rgba(74,63,53,0.12)}
+.section-subtitle{font-size:1.05rem;line-height:1.8;color:rgba(254,252,248,0.88);max-width:580px;margin-bottom:3rem}
+
+/* ── FEATURES ── */
+.features-bg{background:rgba(168,194,174,0.3);border-top:1px solid rgba(139,170,146,0.25);border-bottom:1px solid rgba(139,170,146,0.25)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.feature-card{background:rgba(254,252,248,0.78);border:1px solid rgba(139,170,146,0.2);border-radius:24px;padding:2.2rem 1.8rem;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;backdrop-filter:blur(8px);cursor:default}
+.feature-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 50px rgba(74,63,53,0.15)}
+.feature-icon{font-size:2.8rem;margin-bottom:1rem;display:block;transition:transform 0.3s}
+.feature-card:hover .feature-icon{transform:scale(1.2) rotate(-5deg)}
+.feature-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--text);margin-bottom:0.6rem}
+.feature-card p{font-size:0.93rem;line-height:1.7;color:var(--text-light)}
+.feature-tag{display:inline-block;margin-top:1rem;background:var(--bg-card);color:var(--sage-dark);font-size:0.78rem;font-family:'Caveat',cursive;font-weight:700;letter-spacing:0.05em;padding:0.25rem 0.9rem;border-radius:50px}
+
+/* ── APP DEMO SECTION ── */
+.demo-section{background:linear-gradient(160deg,rgba(107,143,115,0.4) 0%,rgba(168,194,174,0.2) 100%)}
+.demo-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.demo-text{}
+.demo-text .section-subtitle{max-width:100%}
+.demo-features-list{display:flex;flex-direction:column;gap:0.8rem;margin-top:0.5rem}
+.demo-feature-item{display:flex;align-items:center;gap:0.8rem;font-size:0.95rem;color:rgba(254,252,248,0.9)}
+.demo-feature-item span:first-child{font-size:1.3rem;flex-shrink:0}
+.phone-wrap{display:flex;justify-content:center;align-items:center;position:relative}
+.phone-frame{width:300px;height:620px;background:#1a1a2e;border-radius:44px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,0.35),0 0 0 2px rgba(255,255,255,0.08),inset 0 0 0 1px rgba(0,0,0,0.5);position:relative;flex-shrink:0}
+.phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#1a1a2e;border-radius:0 0 14px 14px;z-index:5}
+.phone-screen{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:#c8ddd5}
+.phone-screen iframe{width:100%;height:100%;border:none;transform-origin:top left;border-radius:36px}
+.phone-glow{position:absolute;inset:-20px;background:radial-gradient(ellipse at 50% 50%,rgba(139,170,146,0.3),transparent 70%);border-radius:50%;pointer-events:none;animation:phoneGlow 3s ease-in-out infinite}
+@keyframes phoneGlow{0%,100%{opacity:0.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.phone-hint{text-align:center;margin-top:1rem;font-size:0.82rem;color:rgba(254,252,248,0.55);font-style:italic;font-family:'Lora',serif}
+
+/* ── WHY ── */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.why-points{display:flex;flex-direction:column;gap:1.2rem}
+.why-point{display:flex;gap:1.2rem;align-items:flex-start;background:rgba(254,252,248,0.6);border-radius:20px;padding:1.4rem 1.5rem;border:1px solid rgba(139,170,146,0.2);backdrop-filter:blur(6px);transition:all 0.3s;cursor:default}
+.why-point:hover{background:rgba(254,252,248,0.82);transform:translateX(6px);box-shadow:0 8px 30px rgba(74,63,53,0.1)}
+.why-icon{font-size:1.8rem;flex-shrink:0}
+.why-point h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--text);margin-bottom:0.3rem}
+.why-point p{font-size:0.88rem;color:var(--text-light);line-height:1.65}
+.comparison-card{background:rgba(254,252,248,0.75);border-radius:28px;padding:2.5rem;border:1px solid rgba(139,170,146,0.25);backdrop-filter:blur(8px);position:sticky;top:90px}
+.comparison-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.5rem;color:var(--text)}
+.compare-row{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 0;border-bottom:1px solid rgba(139,170,146,0.15);font-size:0.9rem;gap:0.5rem}
+.compare-row:last-child{border-bottom:none}
+.compare-label{color:var(--text-light);flex:1}
+.compare-them{color:#b85c5c;font-style:italic;text-align:center;flex:1}
+.compare-us{color:var(--sage-dark);font-weight:600;text-align:right;flex:1}
+.compare-header{font-size:0.78rem!important;font-weight:700;color:var(--text-light)!important;opacity:0.7}
+
+/* ── TESTIMONIALS ── */
+.social-bg{background:rgba(168,194,174,0.35);border-top:1px solid rgba(139,170,146,0.2);border-bottom:1px solid rgba(139,170,146,0.2)}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.testimonial-card{background:rgba(254,252,248,0.72);border:1px solid rgba(139,170,146,0.18);border-radius:24px;padding:2rem;backdrop-filter:blur(6px);transition:transform 0.3s,box-shadow 0.3s;cursor:default}
+.testimonial-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(74,63,53,0.12)}
+.stars{color:var(--yellow);font-size:1rem;margin-bottom:0.8rem;letter-spacing:2px}
+.testimonial-card p{font-size:0.91rem;font-style:italic;color:var(--text);line-height:1.7;margin-bottom:1.1rem}
+.testimonial-author{font-family:'Caveat',cursive;font-size:1.05rem;color:var(--sage-dark);font-weight:700}
+
+/* ── PRICING ── */
+.pricing-bg{background:rgba(107,143,115,0.25)}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:800px}
+.pricing-card{background:rgba(254,252,248,0.78);border:1.5px solid rgba(139,170,146,0.22);border-radius:28px;padding:2.5rem 2.2rem;backdrop-filter:blur(8px);position:relative;transition:transform 0.3s,box-shadow 0.3s}
+.pricing-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(74,63,53,0.14)}
+.pricing-card.featured{border-color:var(--sage);background:rgba(139,170,146,0.2)}
+.pricing-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--sage-dark);color:var(--white);font-family:'Caveat',cursive;font-size:0.88rem;font-weight:700;padding:0.25rem 1.1rem;border-radius:50px;white-space:nowrap}
+.pricing-tier{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--pink);letter-spacing:0.06em;margin-bottom:0.3rem}
+.pricing-price{font-family:'Playfair Display',serif;font-size:3rem;font-weight:600;color:var(--text);line-height:1}
+.pricing-price sup{font-size:1.3rem;vertical-align:top;margin-top:0.6rem}
+.pricing-price span{font-size:1rem;font-weight:400;color:var(--text-light)}
+.pricing-desc{font-size:0.85rem;color:var(--text-light);margin:0.6rem 0 1.5rem;font-style:italic}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:0.65rem;margin-bottom:2rem}
+.pricing-features li{font-size:0.9rem;color:var(--text);display:flex;gap:0.5rem;align-items:flex-start;line-height:1.4}
+.pricing-features li::before{content:'🌿';flex-shrink:0;font-size:0.78rem;margin-top:0.15rem}
+.pricing-features li.no::before{content:'·';color:var(--text-light)}
+.pricing-features li.no{color:var(--text-light)}
+.btn-pricing{display:block;text-align:center;padding:0.9rem;border-radius:50px;font-family:'Lora',serif;font-size:0.95rem;text-decoration:none;transition:all 0.25s}
+.btn-pricing.free{background:var(--bg-card);color:var(--sage-dark)}
+.btn-pricing.free:hover{background:var(--sage-light);color:var(--white);transform:scale(1.03)}
+.btn-pricing.premium{background:var(--sage-dark);color:var(--white)}
+.btn-pricing.premium:hover{background:var(--sage);transform:scale(1.03)}
+
+/* ── FAQ ── */
+.faq-list{display:flex;flex-direction:column;gap:1rem;max-width:740px}
+.faq-item{background:rgba(254,252,248,0.68);border:1px solid rgba(139,170,146,0.2);border-radius:18px;overflow:hidden;backdrop-filter:blur(6px);transition:box-shadow 0.3s}
+.faq-item:hover{box-shadow:0 6px 24px rgba(74,63,53,0.08)}
+.faq-q{width:100%;background:none;border:none;padding:1.2rem 1.6rem;text-align:left;font-family:'Lora',serif;font-size:1rem;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{background:rgba(139,170,146,0.08)}
+.faq-arrow{font-size:1.1rem;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);flex-shrink:0;color:var(--sage-dark)}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;padding:0 1.6rem;font-size:0.93rem;color:var(--text-light);line-height:1.78}
+.faq-item.open .faq-a{max-height:300px;padding:0 1.6rem 1.3rem}
+
+/* ── CTA ── */
+.cta-banner{background:linear-gradient(135deg,var(--sage-dark) 0%,var(--sage) 60%,#7aab8a 100%);padding:6rem 5vw;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'🪿';position:absolute;font-size:18rem;opacity:0.05;top:-3rem;right:-3rem;transform:rotate(20deg);pointer-events:none}
+.cta-banner::after{content:'🪿';position:absolute;font-size:12rem;opacity:0.05;bottom:-2rem;left:-2rem;transform:rotate(-15deg) scaleX(-1);pointer-events:none}
+.cta-banner h2{font-family:'Caveat',cursive;font-size:clamp(2.5rem,5vw,4.2rem);color:var(--white);margin-bottom:0.8rem}
+.cta-banner p{font-size:1.1rem;color:rgba(254,252,248,0.85);margin-bottom:2.2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-cta-white{background:var(--white);color:var(--sage-dark);padding:1.05rem 2.6rem;border-radius:50px;font-family:'Lora',serif;font-size:1.05rem;font-weight:500;text-decoration:none;transition:all 0.25s;display:inline-flex;align-items:center;gap:0.5rem;box-shadow:0 6px 24px rgba(74,63,53,0.2)}
+.btn-cta-white:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(74,63,53,0.25)}
+.btn-cta-outline{background:transparent;color:var(--white);padding:1.05rem 2.6rem;border-radius:50px;border:1.5px solid rgba(254,252,248,0.6);font-family:'Lora',serif;font-size:1.05rem;text-decoration:none;transition:all 0.25s}
+.btn-cta-outline:hover{background:rgba(254,252,248,0.12);border-color:var(--white);transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{background:rgba(107,143,115,0.35);border-top:1px solid rgba(139,170,146,0.25);padding:3rem 5vw 2rem;position:relative;z-index:1}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem}
+.footer-logo{font-family:'Caveat',cursive;font-size:1.8rem;font-weight:700;color:var(--white);margin-bottom:0.6rem}
+.footer-brand p{font-size:0.88rem;color:var(--cream);line-height:1.7;max-width:280px}
+.footer-col h4{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--white);margin-bottom:0.8rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.45rem}
+.footer-col a{font-size:0.88rem;color:var(--cream);text-decoration:none;transition:color 0.2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{max-width:1200px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(139,170,146,0.2);display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--cream);flex-wrap:wrap;gap:0.5rem}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.75s ease,transform 0.75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity 0.75s ease,transform 0.75s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity 0.75s ease,transform 0.75s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ── GOOSE PARADE ANIMATION (hero) ── */
+.parade-wrap{margin-top:4rem;overflow:hidden;white-space:nowrap;opacity:0.3;pointer-events:none;animation:fadeUp 1s 0.8s ease both}
+.parade-inner{display:inline-flex;gap:1.5rem;animation:marquee 18s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .features-grid,.why-grid,.demo-layout{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .testimonials{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr;gap:2rem}
+  .nav-links{display:none}
+  .phone-wrap{margin-top:2rem}
+  .stats-strip{gap:2rem;flex-wrap:wrap}
+}
+@media(max-width:600px){
+  .hero h1{font-size:3.2rem}
+  .section-title{font-size:1.9rem}
+  .demo-layout .section-title{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div id="goose-layer" aria-hidden="true"></div>
+<div class="cursor" id="cursor">🪿</div>
+
+<!-- ── NAV ── -->
+<nav aria-label="Main navigation">
+  <a href="#" class="nav-logo"><span class="nav-goose">🪿</span> Lose-A-Goosey</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#demo">Try It</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#download" class="nav-cta">Free Download</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" aria-label="Hero" id="hero">
+  <div class="hero-bg-orbs" aria-hidden="true">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <p class="hero-eyebrow">🌿 Free · Humane · Actually Adorable</p>
+  <h1>Finally,<br/>Shoo Those <em>Geese</em></h1>
+  <p class="hero-sub">Lose-A-Goosey is the free, cottagecore-cute app that helps you humanely deter geese — with real sound alarms, a live community goose map, and cozy goose education. Works on any device, instantly, for free.</p>
+  <div class="hero-actions">
+    <a href="#download" class="btn-primary">🍃 Download Free</a>
+    <a href="#demo" class="btn-secondary">✨ Try It Live</a>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>scroll to explore</span>
+    <span class="scroll-arrow">↓</span>
+  </div>
+  <div class="parade-wrap" aria-hidden="true">
+    <div class="parade-inner">
+      <span style="font-size:1.8rem">🪿</span><span style="font-size:1.4rem">🪿</span><span style="font-size:2rem">🪿</span><span style="font-size:1.6rem">🪿</span><span style="font-size:1.2rem">🪿</span><span style="font-size:1.8rem">🪿</span><span style="font-size:1.5rem">🪿</span><span style="font-size:2rem">🪿</span><span style="font-size:1.3rem">🪿</span><span style="font-size:1.7rem">🪿</span>
+      <span style="font-size:1.8rem">🪿</span><span style="font-size:1.4rem">🪿</span><span style="font-size:2rem">🪿</span><span style="font-size:1.6rem">🪿</span><span style="font-size:1.2rem">🪿</span><span style="font-size:1.8rem">🪿</span><span style="font-size:1.5rem">🪿</span><span style="font-size:2rem">🪿</span><span style="font-size:1.3rem">🪿</span><span style="font-size:1.7rem">🪿</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-strip" aria-label="Quick stats">
+  <div class="stat-item">
+    <span class="stat-num" data-target="100">0</span>
+    <span class="stat-label">% Free to Download</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="4" data-suffix="+">0</span>
+    <span class="stat-label">Deterrent Sounds</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="0" data-prefix="$">0</span>
+    <span class="stat-label">Cost to Start</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="1" data-suffix=" App">0</span>
+    <span class="stat-label">Everything You Need</span>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="features-bg" id="features" aria-labelledby="features-title">
+  <div class="section-inner">
+    <p class="section-label reveal">🪿 What's inside</p>
+    <h2 class="section-title reveal" id="features-title">Everything You Need to<br/>Finally Shoo Those Geese</h2>
+    <p class="section-subtitle reveal">Three powerful tools, one delightful app. No experience needed — just open and go.</p>
+    <div class="features-grid">
+      <article class="feature-card reveal">
+        <span class="feature-icon">🔊</span>
+        <h3>Goose-Deterring Sounds</h3>
+        <p>Silent ultrasonic alarms, loud honk deterrents, predator calls, dog barks, and snake hisses. Activate instantly — even with your phone on silent. Geese don't stand a chance.</p>
+        <span class="feature-tag">✓ Free & Premium</span>
+      </article>
+      <article class="feature-card reveal" style="transition-delay:0.12s">
+        <span class="feature-icon">🗺️</span>
+        <h3>Live Goose Sightings Map</h3>
+        <p>See exactly where geese have been spotted near you — and add your own sightings to help the community. No more surprise goose ambushes on your morning commute.</p>
+        <span class="feature-tag">✓ Premium Feature</span>
+      </article>
+      <article class="feature-card reveal" style="transition-delay:0.24s">
+        <span class="feature-icon">📖</span>
+        <h3>Goose & Environment Education</h3>
+        <p>Learn why geese behave the way they do, how they impact ecosystems, cleanup safety, and how to coexist more peacefully. Guided by adorable goose characters.</p>
+        <span class="feature-tag">✓ Premium Feature</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── LIVE APP DEMO ── -->
+<section id="demo" aria-labelledby="demo-title">
+  <div class="section-inner demo-section" style="background:none;padding:5.5rem 5vw">
+    <div class="demo-layout">
+      <div class="demo-text">
+        <p class="section-label reveal-left">📱 Live demo</p>
+        <h2 class="section-title reveal-left" id="demo-title" style="transition-delay:0.1s">Try Lose-A-Goosey<br/>Right Now</h2>
+        <p class="section-subtitle reveal-left" style="transition-delay:0.2s">This is the real app — tap around, trigger alarms, explore the goose map, and read the education guides. No download needed to try it.</p>
+        <div class="demo-features-list">
+          <div class="demo-feature-item reveal-left" style="transition-delay:0.3s"><span>🔊</span><span>Hit <strong style="color:var(--yellow-light)">Deter a Goose</strong> to trigger real deterrent sounds</span></div>
+          <div class="demo-feature-item reveal-left" style="transition-delay:0.38s"><span>🗺️</span><span>Explore the <strong style="color:var(--yellow-light)">Local Goose Map</strong> with community sightings</span></div>
+          <div class="demo-feature-item reveal-left" style="transition-delay:0.46s"><span>📚</span><span>Read <strong style="color:var(--yellow-light)">Goose Education</strong> articles and safety guides</span></div>
+          <div class="demo-feature-item reveal-left" style="transition-delay:0.54s"><span>📍</span><span>Practice <strong style="color:var(--yellow-light)">Reporting a Sighting</strong> in your area</span></div>
+        </div>
+      </div>
+      <div class="phone-wrap reveal-right">
+        <div class="phone-glow"></div>
+        <div class="phone-frame" role="region" aria-label="Interactive app demo">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <iframe
+              src="about:blank"
+              id="appFrame"
+              title="Lose-A-Goosey App Demo"
+              sandbox="allow-scripts allow-same-origin allow-forms"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+        <p class="phone-hint">🖱️ Tap any card to explore the app</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY ── -->
+<section id="why" aria-labelledby="why-title">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div>
+        <p class="section-label reveal-right">🌸 Why Lose-A-Goosey</p>
+        <h2 class="section-title reveal-right" id="why-title" style="transition-delay:0.1s">More Than a Goose Shoer —<br/>A Whole Philosophy</h2>
+        <p class="section-subtitle reveal-right" style="transition-delay:0.2s">We built this because you shouldn't have to spend $75 on a plastic owl decoy just to walk to your car in peace.</p>
+        <div class="why-points">
+          <div class="why-point reveal-right" style="transition-delay:0.3s">
+            <span class="why-icon">💸</span>
+            <div><h4>Always Free to Download</h4><p>67% of our users said they wouldn't pay for a goose solution. So we made ours free — download it right now, zero dollars, zero commitment.</p></div>
+          </div>
+          <div class="why-point reveal-right" style="transition-delay:0.38s">
+            <span class="why-icon">🎨</span>
+            <div><h4>An App You'll Actually Want to Open</h4><p>Soft pastels, hand-drawn characters, and gentle animations. We designed Lose-A-Goosey to feel like a cozy afternoon — not a corporate utility app.</p></div>
+          </div>
+          <div class="why-point reveal-right" style="transition-delay:0.46s">
+            <span class="why-icon">🤝</span>
+            <div><h4>Humane & Holistic</h4><p>We're not here to harm geese — just to help you coexist peacefully. Education, maps, and deterrents working together for a kinder outcome.</p></div>
+          </div>
+          <div class="why-point reveal-right" style="transition-delay:0.54s">
+            <span class="why-icon">📱</span>
+            <div><h4>Always in Your Pocket</h4><p>No statue to carry. No setup. Just open Lose-A-Goosey the moment geese appear, wherever you are.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="comparison-card reveal-right">
+        <h3>🪿 How We Compare</h3>
+        <div class="compare-row compare-header">
+          <span class="compare-label"></span>
+          <span class="compare-them">Others</span>
+          <span class="compare-us">Lose-A-Goosey</span>
+        </div>
+        <div class="compare-row"><span class="compare-label">Cost to start</span><span class="compare-them">$40–$100+</span><span class="compare-us">Free ✓</span></div>
+        <div class="compare-row"><span class="compare-label">Always with you</span><span class="compare-them">No</span><span class="compare-us">Yes ✓</span></div>
+        <div class="compare-row"><span class="compare-label">Multiple deterrents</span><span class="compare-them">No</span><span class="compare-us">Yes ✓</span></div>
+        <div class="compare-row"><span class="compare-label">Community map</span><span class="compare-them">No</span><span class="compare-us">Yes ✓</span></div>
+        <div class="compare-row"><span class="compare-label">Goose education</span><span class="compare-them">No</span><span class="compare-us">Yes ✓</span></div>
+        <div class="compare-row"><span class="compare-label">Silent mode</span><span class="compare-them">No</span><span class="compare-us">Yes ✓</span></div>
+        <div class="compare-row"><span class="compare-label">Delightful to use</span><span class="compare-them">Definitely not</span><span class="compare-us">Absolutely ✓</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="social-bg" aria-label="User testimonials">
+  <div class="section-inner">
+    <p class="section-label reveal">🌷 What our users say</p>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">Real Geese. Real People. Real Results.</h2>
+    <div class="testimonials">
+      <div class="testimonial-card reveal" style="transition-delay:0.15s">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>"There's a goose who was <em>terrorizing</em> my parking lot every single morning. I hit the alarm on day one and honestly? He looked embarrassed. Haven't seen him since."</p>
+        <span class="testimonial-author">— Jared, Electrical Journeyman</span>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.25s">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>"I downloaded it just to check the map, and somehow I've now taken three goose education courses. I actually understand them now — and I still deter them. It's a win."</p>
+        <span class="testimonial-author">— Bianca, Store Associate</span>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.35s">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>"The map showed there's a whole flock migrating through my street every Thursday. Now I just work from home that day. Problem completely solved without spending a cent."</p>
+        <span class="testimonial-author">— Kimberly, Frequent Goose Survivor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing-bg" id="pricing" aria-labelledby="pricing-title">
+  <div class="section-inner">
+    <p class="section-label reveal">🍀 Honest pricing</p>
+    <h2 class="section-title reveal" id="pricing-title" style="transition-delay:0.1s">Start Free. Upgrade if You Love It.</h2>
+    <p class="section-subtitle reveal" style="transition-delay:0.2s">No tricks, no gotchas. Every deterrent alarm is free forever — upgrade when you're ready for the full experience.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal" style="transition-delay:0.1s">
+        <p class="pricing-tier">🌿 Free Forever</p>
+        <div class="pricing-price"><sup>$</sup>0</div>
+        <p class="pricing-desc">No credit card. No catch. Just download.</p>
+        <ul class="pricing-features">
+          <li>All deterrent sound alarms</li>
+          <li>Silent & loud alarm modes</li>
+          <li>4 quick deterrent sounds</li>
+          <li>Bug reporting</li>
+          <li class="no">Live goose sightings map</li>
+          <li class="no">Education courses</li>
+          <li class="no">Ad-free experience</li>
+        </ul>
+        <a href="#download" class="btn-pricing free">Download Free →</a>
+      </div>
+      <div class="pricing-card featured reveal" style="transition-delay:0.22s">
+        <div class="pricing-badge">Most Popular 🪿</div>
+        <p class="pricing-tier">✨ Premium</p>
+        <div class="pricing-price"><sup>$</sup>7<span>.99/mo</span></div>
+        <p class="pricing-desc">Everything, ad-free, fully yours.</p>
+        <ul class="pricing-features">
+          <li>Everything in Free</li>
+          <li>Live community goose map</li>
+          <li>Add your own sightings</li>
+          <li>Full education library</li>
+          <li>Ad-free experience</li>
+          <li>Priority bug support</li>
+          <li>All future features</li>
+        </ul>
+        <a href="#download" class="btn-pricing premium">Start Premium →</a>
+      </div>
+    </div>
+    <p class="reveal" style="margin-top:1.6rem;font-size:0.9rem;color:rgba(254,252,248,0.85);font-style:italic;transition-delay:0.3s">
+      💛 Prefer to pay once? Grab <strong style="color:var(--yellow-light)">Lifetime Ad-Free for $15</strong> — one payment, forever yours.
+    </p>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="section-inner">
+    <p class="section-label reveal">🌼 Questions answered</p>
+    <h2 class="section-title reveal" id="faq-title" style="transition-delay:0.1s">You Had Questions.<br/>The Geese Didn't.</h2>
+    <div class="faq-list reveal" style="margin-top:2.2rem;transition-delay:0.2s" itemscope itemtype="https://schema.org/FAQPage">
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-q" aria-expanded="false" itemprop="name">Does Lose-A-Goosey actually work to deter geese?<span class="faq-arrow">⌄</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><span itemprop="text">Yes! Our alarm sounds are designed to startle and discourage geese from an area. Consistency matters — using the app regularly in goose-frequented spots teaches them to avoid it over time. Many users report noticeably fewer geese within the first week of regular use.</span></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-q" aria-expanded="false" itemprop="name">Is the free version actually useful, or just a teaser?<span class="faq-arrow">⌄</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><span itemprop="text">The free version gives you full access to all goose deterrent sounds — silent, loud, predator honks, dog barks, snake hisses. It's genuinely useful. Premium unlocks the community map and education library, great if you're dealing with geese daily.</span></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-q" aria-expanded="false" itemprop="name">Is it humane? Will it hurt the geese?<span class="faq-arrow">⌄</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><span itemprop="text">Completely humane. Our sounds are unpleasant for geese but not harmful. We actually love geese — we just believe in peaceful boundaries. That's why we include goose education too, so you can appreciate them from a safe, goose-free distance.</span></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-q" aria-expanded="false" itemprop="name">What devices is Lose-A-Goosey available on?<span class="faq-arrow">⌄</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><span itemprop="text">Lose-A-Goosey works on any phone, tablet, or computer with internet access. No specific device required. iPhone, Android, or anything with a browser — just open it and you're ready to deter geese.</span></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-q" aria-expanded="false" itemprop="name">Can I use it in a quiet place like an office or library?<span class="faq-arrow">⌄</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><span itemprop="text">Yes! We specifically built a silent alarm mode that works even with your phone muted. Near-ultrasonic frequencies inaudible to humans but effective for geese. Your coworkers won't hear a thing.</span></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button class="faq-q" aria-expanded="false" itemprop="name">How does the community goose map work?<span class="faq-arrow">⌄</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><span itemprop="text">Premium users see real-time goose sightings on an interactive map, and can add their own. Think of it as a neighborhood watch — but for geese. See which parks, parking lots, and walking routes have active goose situations before you leave the house.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-banner" id="download" aria-label="Download call to action">
+  <h2 class="reveal">Ready to Reclaim<br/>Your Morning?</h2>
+  <p class="reveal" style="transition-delay:0.1s">Download Lose-A-Goosey free today. Your commute, your yard, and your sanity will thank you.</p>
+  <div class="cta-actions reveal" style="transition-delay:0.2s">
+    <a href="#" class="btn-cta-white">🍃 Free Download on App Store</a>
+    <a href="#pricing" class="btn-cta-outline">✨ View Premium Plans</a>
+  </div>
+  <p class="reveal" style="margin-top:1.5rem;font-size:0.85rem;color:rgba(254,252,248,0.6);transition-delay:0.3s">Free forever · No credit card needed · Works on any device</p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">🪿 Lose-A-Goosey</div>
+      <p>The free, humane, and utterly charming goose deterrent app. Because you deserve peaceful mornings — and so do the geese, just somewhere else.</p>
+    </div>
+    <div class="footer-col">
+      <h4>App</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#demo">Try It Live</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#download">Download</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#">About Geese</a></li>
+        <li><a href="#">Goose Map</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lose-A-Goosey. Made with 🌿 for goose-weary souls everywhere.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+// ── CUSTOM CURSOR ──
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.addEventListener('mousedown', () => cursor.style.transform = 'translate(-50%,-50%) scale(1.4) rotate(-20deg)');
+document.addEventListener('mouseup', () => cursor.style.transform = 'translate(-50%,-50%) scale(1) rotate(0deg)');
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%,-50%) scale(1.6)');
+  el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%,-50%) scale(1)');
+});
+
+// ── FLOATING GEESE ──
+const gooseLayer = document.getElementById('goose-layer');
+function spawnGoose() {
+  const g = document.createElement('div');
+  g.className = 'floater';
+  g.textContent = '🪿';
+  const size = 1.2 + Math.random() * 1.2;
+  const top = 5 + Math.random() * 80;
+  const dur = 18 + Math.random() * 16;
+  const delay = Math.random() * 12;
+  g.style.cssText = `font-size:${size}rem;top:${top}%;left:-80px;animation-duration:${dur}s;animation-delay:${delay}s`;
+  gooseLayer.appendChild(g);
+  setTimeout(() => g.remove(), (dur + delay + 2) * 1000);
+}
+for (let i = 0; i < 8; i++) spawnGoose();
+setInterval(spawnGoose, 4000);
+
+// ── PARTICLE CANVAS ──
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = 1 + Math.random() * 2.5;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = -0.2 - Math.random() * 0.5;
+    this.life = 0;
+    this.maxLife = 200 + Math.random() * 200;
+    const colors = ['rgba(232,160,176','rgba(232,201,122','rgba(139,170,146','rgba(254,252,248'];
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+  update() {
+    this.x += this.speedX; this.y += this.speedY; this.life++;
+    if (this.life >= this.maxLife || this.y < -10) this.reset();
+  }
+  draw() {
+    const alpha = Math.sin((this.life / this.maxLife) * Math.PI) * 0.5;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `${this.color},${alpha})`;
+    ctx.fill();
+  }
+}
+for (let i = 0; i < 60; i++) { const p = new Particle(); p.life = Math.random() * p.maxLife; particles.push(p); }
+function animParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+revealEls.forEach(el => revObs.observe(el));
+
+// ── COUNTER ANIMATION ──
+const statNums = document.querySelectorAll('[data-target]');
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    let start = 0;
+    const step = target / 40;
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = prefix + Math.round(start) + suffix;
+      if (start >= target) clearInterval(timer);
+    }, 30);
+    countObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+statNums.forEach(el => countObs.observe(el));
+
+// ── FAQ ACCORDION ──
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  });
+});
+
+// ── LOAD APP INTO IFRAME ──
+(function loadApp() {
+  const frame = document.getElementById('appFrame');
+  if (!frame) return;
+  const appHTML = `APPHTML_PLACEHOLDER`;
+  const blob = new Blob([appHTML], {type: 'text/html'});
+  frame.src = URL.createObjectURL(blob);
+})();
+</script>
+</body>
+</html>
